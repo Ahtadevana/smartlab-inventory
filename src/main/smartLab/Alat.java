@@ -17,7 +17,10 @@ public abstract class Alat {
         if (stokAwal < 0)
             throw new IllegalArgumentException("Stok awal tidak boleh negatif.");
 
-        this.id = id.trim().toUpperCase();
+        this.id = id
+                .trim()
+                .toUpperCase();
+
         this.nama = nama.trim();
         this.jenis = normalisasiAtom(jenis, "Jenis alat");
         this.stokTotal = stokAwal;

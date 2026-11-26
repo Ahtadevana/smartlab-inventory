@@ -18,7 +18,10 @@ public abstract class Peminjam {
         if (nama == null || nama.isBlank())
             throw new IllegalArgumentException("Nama peminjam tidak boleh kosong.");
 
-        this.id = id.trim().toUpperCase();
+        this.id = id
+                .trim()
+                .toUpperCase();
+
         this.nama = nama.trim();
         this.aktif = aktif;
     }
