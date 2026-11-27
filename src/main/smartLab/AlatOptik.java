@@ -14,6 +14,7 @@ public class AlatOptik extends Alat implements Dikalibrasi {
             LocalDate kalibrasiTerakhir) {
 
         super(id, nama, jenis, stokAwal);
+
         if (kalibrasiTerakhir == null)
             throw new IllegalArgumentException("Tanggal kalibrasi terakhir wajib diisi untuk alat optik.");
 

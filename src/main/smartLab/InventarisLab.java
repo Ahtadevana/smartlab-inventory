@@ -68,9 +68,10 @@ public class InventarisLab {
             LocalDate hariIni)
             throws PeminjamanException {
 
-        if (lamaHari < LAMA_PINJAM_MIN || lamaHari > LAMA_PINJAM_MAX)
+        if (lamaHari < LAMA_PINJAM_MIN || lamaHari > LAMA_PINJAM_MAX) {
             throw new PeminjamanException(
                     "Lama pinjam harus antara " + LAMA_PINJAM_MIN + " dan " + LAMA_PINJAM_MAX + " hari.");
+        }
 
         Peminjam peminjam = cariPeminjam(idPeminjam);
         Alat utama = cariAlat(idUtama);
@@ -99,6 +100,7 @@ public class InventarisLab {
         List<Alat> paket = new ArrayList<>();
         paket.add(utama);
         paket.addAll(aksesori);
+
         for (Alat a : paket) {
             if (!a.isTersedia())
                 throw new StokHabisException("Stok " + a.getId() + " (" + a.getNama() + ") habis");
@@ -112,13 +114,9 @@ public class InventarisLab {
 
         paket.forEach(Alat::kurangiStok);
         String id = (idTransaksi != null) ? idTransaksi : String.format("P%03d", nomorBerikut++);
-        Peminjaman p = new Peminjaman(
-                id,
-                peminjam,
-                utama,
-                aksesori,
-                hariIni,
-                hariIni.plusDays(lamaHari));
+
+        Peminjaman p = new Peminjaman(id, peminjam, utama, aksesori, hariIni, hariIni.plusDays(lamaHari));
+
         riwayat.add(p);
 
         return p;
@@ -144,8 +142,13 @@ public class InventarisLab {
                     "Tanggal kembali tidak boleh sebelum tanggal pinjam (" + p.getTglPinjam() + ").");
 
         int denda = p.selesai(tanggalKembali);
-        p.semuaAlat().forEach(Alat::tambahStok);
-        p.getPeminjam().tambahDenda(denda);
+
+        p.semuaAlat()
+                .forEach(Alat::tambahStok);
+
+        p.getPeminjam()
+                .tambahDenda(denda);
+
         return denda;
     }
 
@@ -177,6 +180,7 @@ public class InventarisLab {
 
     public List<Alat> cariAlatByKataKunci(String kataKunci) {
         String k = kataKunci == null ? "" : kataKunci.trim().toLowerCase();
+
         return daftarAlat
                 .values()
                 .stream()
@@ -207,14 +211,17 @@ public class InventarisLab {
     }
 
     public Collection<Alat> semuaAlat() {
-        return Collections.unmodifiableCollection(daftarAlat.values());
+        return Collections
+                .unmodifiableCollection(daftarAlat.values());
     }
 
     public Collection<Peminjam> semuaPeminjam() {
-        return Collections.unmodifiableCollection(daftarPeminjam.values());
+        return Collections
+                .unmodifiableCollection(daftarPeminjam.values());
     }
 
     public List<Peminjaman> getRiwayat() {
-        return Collections.unmodifiableList(riwayat);
+        return Collections
+                .unmodifiableList(riwayat);
     }
 }
