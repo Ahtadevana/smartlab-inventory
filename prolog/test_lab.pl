@@ -45,4 +45,4 @@ jalankan_uji :-
     aggregate_all(count, hasil(_, lulus), Lulus),
     aggregate_all(count, hasil(_, gagal), Gagal),
     format("~nTotal lulus: ~d, gagal: ~d~n", [Lulus, Gagal]),
-    (   Gagal =:= 0 -> true ; halt(1) ).
+    (   Gagal =:= 0 -> true ; halt(1)   ).
