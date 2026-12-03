@@ -26,8 +26,14 @@ Run di `out/`:
 ### Direktori Projek
 ```
 .
+├── docs
+│   ├── hasil_uji_java.txt
+│   └── hasil_uji_prolog.txt
 ├── out
 │   ├── prolog
+│   │   ├── data_contoh.pl
+│   │   ├── kebijakan.pl
+│   │   ├── lab.pl
 │   │   └── snapshot_java.pl
 │   └── smartLab
 │       ├── Alat.class
