@@ -1,0 +1,54 @@
+Hasil pengujian Prolog SmartLab (kebijakan.pl)
+==============================================
+CATATAN: SWI-Prolog tidak tersedia di lingkungan penyusunan dokumen ini, sehingga
+transkrip di bawah dihasilkan oleh interpreter mini docs/tests/mini_prolog.py
+(subset Prolog: fakta, aturan, \+, !, forall, memberchk, findall) yang memuat
+prolog/kebijakan.pl dan data aslinya TANPA modifikasi. Hasil sudah dicocokkan
+dengan penelusuran manual. Untuk transkrip resmi dari swipl jalankan:
+    swipl -q -g jalankan -t halt docs/tests/uji_kebijakan.pl
+
+### Data: prolog/data_contoh.pl
+?- boleh_pinjam(m001, a001).
+true.
+
+?- boleh_pinjam(m002, a001).
+false.
+
+?- boleh_pinjam(m003, a003).
+false.
+
+?- boleh_pinjam(m004, a007).
+false.
+
+?- butuh_semua(osiloskop, X).
+   X = probe ;
+   X = kabel_bnc .
+
+?- paket_siap(m001, a001).
+true.
+
+?- paket_siap(d001, a002).
+false.
+
+?- pelatihan_wajib(mikroskop_digital, P).
+   P = optik_dasar ;
+   P = k3_dasar .
+
+?- findall(M, paket_siap(M, a006), L).
+   L = [d001] .
+
+?- termasuk(probe, K).
+   K = alat_elektronik ;
+   K = alat_lab .
+
+### Data: out/prolog/snapshot_java.pl (diekspor aplikasi Java)
+?- paket_siap(m001, a099).
+true.
+
+### Data: docs/tests/snapshot_a006_habis.pl (diekspor uji J14)
+?- boleh_pinjam(d001, a006).
+true.
+
+?- paket_siap(d001, a006).
+false.
+

@@ -1,0 +1,59 @@
+=== Pengujian Java SmartLab (tanggal sistem 2026-11-23) ===
+
+[J01] Peminjaman paket sukses: osiloskop A001 + probe A004 + kabel BNC A005, 3 hari
+    hasil : P001, jatuh tempo 2026-11-26, stok A001/A004/A005 = 2/4/4
+    status: PASS
+
+[J02] Batas pinjam: Sari (mahasiswa, sudah 3 paket aktif) ditolak untuk paket ke-4
+    hasil : BatasPinjamException: "M002 sudah mencapai batas 3 pinjaman aktif"
+    status: PASS
+
+[J03] Stok habis: Budi meminjam A002 (stok 0) -> StokHabisException
+    hasil : StokHabisException: "Stok A002 (Osiloskop (unit lain)) habis"
+    status: PASS
+
+[J04] Kalibrasi: multimeter A003 (kalibrasi 2026-02-01, 295 hari) ditolak; A001 (53 hari) lolos
+    hasil : AlatPerluKalibrasiException: "A003 (Multimeter) perlu kalibrasi, terakhir 2026-02-01"; batas 180 hari=boleh, 181 hari=ditolak
+    status: PASS
+
+[J05] Pengembalian terlambat: paket elektronik 3 alat, telat 3 hari = 3 x 3 x Rp5.000 = Rp45.000
+    hasil : denda=45000, stok pulih, pengembalian ganda ditolak
+    status: PASS
+
+[J06] Pengembalian tepat waktu tidak didenda (denda = 0)
+    hasil : denda=0
+    status: PASS
+
+[J07] Tarif denda per jenis: elektronik Rp5.000, optik Rp10.000, gelas Rp2.000 per hari
+    hasil : 2 hari: elektronik=10000, optik=20000, gelas=4000
+    status: PASS
+
+[J08] Validasi lama pinjam: 0 dan 8 hari ditolak; 1 dan 7 hari diterima
+    hasil : 0 & 8 ditolak; P001 jatuh tempo 2026-11-24, P002 jatuh tempo 2026-11-30
+    status: PASS
+
+[J09] Laporan terlambat: 3 pinjaman Sari (jatuh tempo 2026-11-20) terlambat 3 hari, denda berjalan Rp6.000
+    hasil : 3 pinjaman (L001..L003), masing-masing terlambat 3 hari, denda berjalan Rp6.000
+    status: PASS
+
+[J10] Validasi input: ID kosong, stok negatif, jenis tak valid, ID alat ganda, alat tak ditemukan
+    hasil : 5 kasus invalid ditolak; "Gelas Ukur" -> gelas_ukur
+    status: PASS
+
+[J11] Ekspor fakta Prolog: isi snapshot sesuai kondisi inventaris dan bisa ditulis ke file
+    hasil : 27 fakta dihasilkan; m004 nonaktif, m003 menunggak, a002 tidak tersedia
+    status: PASS
+
+[J12] End-to-end CLI (MenuApp): pinjam paket, kembalikan terlambat, laporan denda, lalu keluar
+    hasil : alur CLI lengkap sesuai harapan (pinjam P001, denda Rp45.000, snapshot ditulis)
+    status: PASS
+
+[J13] Karakterisasi: Java sendiri TIDAK memeriksa kelayakan peminjam (aktif/tunggakan/pelatihan) - tugas Prolog
+    hasil : Java meloloskan M004 (nonaktif) -> P001 dan M003 (menunggak) -> P002; pemeriksaan ini hanya ada di Prolog (boleh_pinjam/2)
+    status: PASS
+
+[J14] Integrasi Java->Prolog: stok mikroskop A006 dihabiskan lewat 2 peminjaman, snapshot tidak lagi memuat tersedia(a006)
+    hasil : snapshot ditulis ke docs/tests/snapshot_a006_habis.pl (dipakai uji Prolog P12)
+    status: PASS
+
+=== Ringkasan: 14 PASS, 0 FAIL, total 14 ===
